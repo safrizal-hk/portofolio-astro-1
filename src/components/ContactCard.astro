@@ -1,0 +1,49 @@
+---
+const contacts = [
+  {
+    label: "E-mail",
+    value: "hi@jonathanunti.com",
+    href: "mailto:hi@jonathanunti.com"
+  },
+  {
+    label: "Phone",
+    value: "+41 43 210 6543",
+    href: "tel:+41432106543"
+  },
+  {
+    label: "LinkedIn",
+    value: "/in/jonathanunti",
+    href: "#"
+  },
+  {
+    label: "X / Twitter",
+    value: "untijonathan",
+    href: "#"
+  },
+  {
+    label: "Behance",
+    value: "/jonathanunti",
+    href: "#"
+  }
+];
+---
+
+<div id="contact" class="bg-theme-card rounded-4xl p-6 border border-theme-border scroll-mt-6 lg:scroll-mt-12 transition-colors duration-300">
+  <h2 class="text-sm font-semibold text-theme-title mb-4 uppercase tracking-wider transition-colors">Contact</h2>
+  <div class="flex flex-col gap-3">
+    {contacts.map((contact) => (
+      <a 
+        href={contact.href} 
+        class="group flex items-center justify-between p-4 bg-theme-bg/50 dark:bg-theme-hover hover:bg-theme-hover dark:hover:bg-theme-border/60 transition-all duration-300 rounded-3xl"
+      >
+        <span class="text-theme-text-muted text-sm font-medium transition-colors">{contact.label}</span>
+        <div class="flex items-center gap-3">
+          <span class="text-theme-title text-sm transition-colors">{contact.value}</span>
+          <div class="w-8 h-8 bg-gray-200 dark:bg-[#262626] rounded-full flex items-center justify-center transition-all duration-300 group-hover:bg-gray-300 dark:group-hover:bg-white shrink-0">
+            <i class="ph ph-arrow-right text-gray-400 dark:text-gray-400 group-hover:text-gray-600 dark:group-hover:text-black text-xs transition-all duration-300"></i>
+          </div>
+        </div>
+      </a>
+    ))}
+  </div>
+</div>

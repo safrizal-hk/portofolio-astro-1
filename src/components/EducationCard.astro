@@ -1,0 +1,35 @@
+---
+const education = [
+  {
+    institution: "Bern University of Applied Sciences",
+    degree: "Bachelor of Arts / Visual Communication",
+    description: "Studied Visual Communication (BA) in Bern, developing skills in graphic design, branding, and visual systems.",
+    duration: "September 2016 - June 2020",
+    location: "Bern, CH"
+  },
+  {
+    institution: "International School of Bern",
+    degree: "University Preparatory Education",
+    description: "Completed upper secondary education at a Gymnasium in Bern, Switzerland, with a strong academic and university-preparatory focus.",
+    duration: "September 2010 - June 2016",
+    location: "Bern, CH"
+  }
+];
+---
+
+<div id="education" class="bg-theme-card rounded-4xl p-6 border border-theme-border scroll-mt-6 lg:scroll-mt-12 transition-colors duration-300">
+  <h2 class="text-sm font-semibold text-theme-title mb-4 uppercase tracking-wider transition-colors">Education</h2>
+  <div class="flex flex-col gap-3">
+    {education.map((edu) => (
+      <div class="bg-theme-bg/50 dark:bg-theme-hover hover:bg-theme-hover dark:hover:bg-theme-border/60 transition-all duration-300 rounded-3xl p-5">
+        <p class="text-theme-text-muted text-xs mb-1 transition-colors">{edu.institution}</p>
+        <h3 class="text-theme-title font-semibold text-base mb-3 transition-colors">{edu.degree}</h3>
+        <p class="text-theme-text text-sm leading-relaxed mb-4 transition-colors">{edu.description}</p>
+        <div class="text-xs text-theme-text-muted flex flex-wrap gap-4 transition-colors">
+          <span class="flex items-center"><i class="ph ph-calendar-blank mr-1.5"></i> {edu.duration}</span>
+          <span class="flex items-center"><i class="ph ph-map-pin mr-1.5"></i> {edu.location}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

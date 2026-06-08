@@ -1,0 +1,33 @@
+---
+const certifications = [
+  {
+    title: "Advanced Front-End Development Using React",
+    date: "April 2024",
+    link: "#"
+  },
+  {
+    title: "Inside of the Affinity Designer",
+    date: "October 2023",
+    link: "#"
+  }
+];
+---
+
+<div id="certifications" class="bg-theme-card rounded-4xl p-6 border border-theme-border scroll-mt-6 lg:scroll-mt-12 transition-colors duration-300">
+  <h2 class="text-sm font-semibold text-theme-title mb-4 uppercase tracking-wider transition-colors">Certification</h2>
+  <div class="flex flex-col gap-3">
+    {certifications.map((cert) => (
+      <a href={cert.link} class="group flex items-center justify-between bg-theme-bg/50 dark:bg-theme-hover hover:bg-theme-hover dark:hover:bg-theme-border/60 p-5 rounded-3xl transition-all duration-300">
+        <div>
+          <h3 class="text-theme-title font-semibold text-sm mb-2 transition-colors">{cert.title}</h3>
+          <p class="text-xs text-theme-text-muted flex items-center transition-colors">
+            <i class="ph ph-calendar-blank mr-1.5"></i> {cert.date}
+          </p>
+        </div>
+        <div class="w-8 h-8 bg-gray-200 dark:bg-[#262626] group-hover:bg-gray-300 dark:group-hover:bg-white rounded-full flex items-center justify-center transition-all duration-300 shrink-0">
+          <i class="ph ph-arrow-right text-gray-400 dark:text-gray-400 group-hover:text-gray-600 dark:group-hover:text-black text-xs transition-all duration-300"></i>
+        </div>
+      </a>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,59 @@
+---
+const experiences = [
+  {
+    company: "Swissio Agency",
+    role: "Senior Designer",
+    description: "From early concept through final delivery, I guide projects with a balance of strategic insight and hands-on design. My agency experience allows me to work closely with clients and collaborators to deliver impactful, long-lasting solutions.",
+    duration: "July 2024 - Now",
+    location: "Zurich, CH",
+    logoText: "S",
+    logoBg: "#FF2D55",
+    logoColor: "text-white"
+  },
+  {
+    company: "Dethrone Studio",
+    role: "Intermediate Graphic Designer & Coding Intern",
+    description: "As an Intermediate Graphic Designer and Coding Intern, I supported brand and digital projects, combining visual design with basic front-end development to deliver cohesive design solutions.",
+    duration: "August 2022 - June 2024",
+    location: "Milan, IT",
+    logoText: "D",
+    logoBg: "#C29B9B",
+    logoColor: "text-white"
+  },
+  {
+    company: "Moondo Studio",
+    role: "Junior Graphic Designer",
+    description: "First role as a Junior Graphic Designer in a studio environment, assisting with branding, digital assets, and visual design across client projects.",
+    duration: "September 2020 - July 2022",
+    location: "Bern, CH",
+    logoText: "M",
+    logoBg: "#F4D03F",
+    logoColor: "text-black"
+  }
+];
+---
+
+<div id="experience" class="bg-theme-card rounded-4xl p-6 border border-theme-border scroll-mt-6 lg:scroll-mt-12 transition-colors duration-300">
+  <h2 class="text-sm font-semibold text-theme-title mb-4 uppercase tracking-wider transition-colors">Experience</h2>
+  <div class="flex flex-col gap-3">
+    {experiences.map((exp) => (
+      <div class="bg-theme-bg/50 dark:bg-theme-hover hover:bg-theme-hover dark:hover:bg-theme-border/60 transition-all duration-300 rounded-3xl p-5 flex gap-4">
+        <div 
+          style={`background-color: ${exp.logoBg}`} 
+          class={`w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold shrink-0 shadow-sm ${exp.logoColor}`}
+        >
+          {exp.logoText}
+        </div>
+        <div class="flex-1">
+          <p class="text-theme-text-muted text-xs mb-1 transition-colors">{exp.company}</p>
+          <h3 class="text-theme-title font-semibold text-base mb-3 transition-colors">{exp.role}</h3>
+          <p class="text-theme-text text-sm leading-relaxed mb-4 transition-colors">{exp.description}</p>
+          <div class="text-xs text-theme-text-muted flex flex-wrap gap-4 transition-colors">
+            <span class="flex items-center"><i class="ph ph-calendar-blank mr-1.5"></i> {exp.duration}</span>
+            <span class="flex items-center"><i class="ph ph-map-pin mr-1.5"></i> {exp.location}</span>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

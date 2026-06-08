@@ -1,11 +1,35 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import ProfileCard from '../components/ProfileCard.astro';
+import OverviewCard from '../components/OverviewCard.astro';
+import ProjectsCard from '../components/ProjectsCard.astro';
+import ExperienceCard from '../components/ExperienceCard.astro';
+import EducationCard from '../components/EducationCard.astro';
+import CertificationsCard from '../components/CertificationsCard.astro';
+import ToolsCard from '../components/ToolsCard.astro';
+import ContactCard from '../components/ContactCard.astro';
+import FloatingNav from '../components/FloatingNav.astro';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Portofolio Jonathan Unti">
+	<main class="max-w-lg md:max-w-3xl w-full mx-auto p-4 pb-28 flex flex-col gap-4">
+		<!-- Stacked single-column layout (identical on mobile & desktop) -->
+		<ProfileCard />
+		<OverviewCard />
+		<ProjectsCard />
+		<ExperienceCard />
+		<EducationCard />
+		<CertificationsCard />
+		<ToolsCard />
+		<ContactCard />
+
+		<!-- Footer -->
+		<footer class="text-center text-xs text-theme-text-muted mt-8 pt-4 border-t border-theme-border/30">
+			2026 © Unti by NEONHEAD
+		</footer>
+	</main>
+	
+	<!-- Floating Bottom Navigation -->
+	<FloatingNav />
 </Layout>
+
