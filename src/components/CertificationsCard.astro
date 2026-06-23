@@ -1,16 +1,37 @@
 ---
-const certifications = [
-  {
-    title: "Advanced Front-End Development Using React",
-    date: "April 2024",
-    link: "#"
-  },
-  {
-    title: "Inside of the Affinity Designer",
-    date: "October 2023",
-    link: "#"
-  }
-];
+import { sanityClient } from "sanity:client";
+
+interface CertificationItem {
+  title: string;
+  date: string;
+  link: string;
+}
+
+let fetchedCertifications: any[] = [];
+try {
+  fetchedCertifications = await sanityClient.fetch(`*[_type == "certification"] | order(title asc)`);
+} catch (error) {
+  console.error("Failed to fetch certifications from Sanity, using fallback data", error);
+}
+
+const certifications: CertificationItem[] = fetchedCertifications && fetchedCertifications.length > 0
+  ? fetchedCertifications.map((cert: any) => ({
+      title: cert.title,
+      date: cert.date || "Date Unknown",
+      link: cert.link || "#"
+    }))
+  : [
+      {
+        title: "Advanced Front-End Development Using React",
+        date: "April 2024",
+        link: "#"
+      },
+      {
+        title: "Introduction to User Interface Design",
+        date: "October 2023",
+        link: "#"
+      }
+    ];
 ---
 
 <div id="certifications" class="bg-theme-card rounded-4xl p-6 border border-theme-border scroll-mt-6 lg:scroll-mt-12 transition-colors duration-300">

@@ -1,31 +1,42 @@
 ---
-const contacts = [
-  {
-    label: "E-mail",
-    value: "hi@jonathanunti.com",
-    href: "mailto:hi@jonathanunti.com"
-  },
-  {
-    label: "Phone",
-    value: "+41 43 210 6543",
-    href: "tel:+41432106543"
-  },
-  {
-    label: "LinkedIn",
-    value: "/in/jonathanunti",
-    href: "#"
-  },
-  {
-    label: "X / Twitter",
-    value: "untijonathan",
-    href: "#"
-  },
-  {
-    label: "Behance",
-    value: "/jonathanunti",
-    href: "#"
-  }
-];
+import { sanityClient } from "sanity:client";
+
+interface ContactItem {
+  label: string;
+  value: string;
+  href: string;
+}
+
+let fetchedContacts: any[] = [];
+try {
+  fetchedContacts = await sanityClient.fetch(`*[_type == "contact"] | order(order asc)`);
+} catch (error) {
+  console.error("Failed to fetch contact links from Sanity, using fallback data", error);
+}
+
+const contacts: ContactItem[] = fetchedContacts && fetchedContacts.length > 0
+  ? fetchedContacts.map((c: any) => ({
+      label: c.label,
+      value: c.value,
+      href: c.href
+    }))
+  : [
+      {
+        label: "E-mail",
+        value: "hello@example.com",
+        href: "mailto:hello@example.com"
+      },
+      {
+        label: "LinkedIn",
+        value: "/in/johndoe",
+        href: "#"
+      },
+      {
+        label: "GitHub",
+        value: "johndoe",
+        href: "#"
+      }
+    ];
 ---
 
 <div id="contact" class="bg-theme-card rounded-4xl p-6 border border-theme-border scroll-mt-6 lg:scroll-mt-12 transition-colors duration-300">

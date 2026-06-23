@@ -1,20 +1,38 @@
 ---
-const education = [
-  {
-    institution: "Bern University of Applied Sciences",
-    degree: "Bachelor of Arts / Visual Communication",
-    description: "Studied Visual Communication (BA) in Bern, developing skills in graphic design, branding, and visual systems.",
-    duration: "September 2016 - June 2020",
-    location: "Bern, CH"
-  },
-  {
-    institution: "International School of Bern",
-    degree: "University Preparatory Education",
-    description: "Completed upper secondary education at a Gymnasium in Bern, Switzerland, with a strong academic and university-preparatory focus.",
-    duration: "September 2010 - June 2016",
-    location: "Bern, CH"
-  }
-];
+import { sanityClient } from "sanity:client";
+
+interface EducationItem {
+  institution: string;
+  degree: string;
+  description: string;
+  duration: string;
+  location: string;
+}
+
+let fetchedEducation: any[] = [];
+try {
+  fetchedEducation = await sanityClient.fetch(`*[_type == "education"] | order(order asc)`);
+} catch (error) {
+  console.error("Failed to fetch education from Sanity, using fallback data", error);
+}
+
+const education: EducationItem[] = fetchedEducation && fetchedEducation.length > 0
+  ? fetchedEducation.map((edu: any) => ({
+      institution: edu.institution,
+      degree: edu.degree,
+      description: edu.description || "",
+      duration: edu.duration || "",
+      location: edu.location || ""
+    }))
+  : [
+      {
+        institution: "State University of Technology",
+        degree: "Bachelor of Science / Computer Science & Design",
+        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Developing skills in software development, human-computer interaction, and design systems.",
+        duration: "September 2016 - June 2020",
+        location: "City, Country"
+      }
+    ];
 ---
 
 <div id="education" class="bg-theme-card rounded-4xl p-6 border border-theme-border scroll-mt-6 lg:scroll-mt-12 transition-colors duration-300">

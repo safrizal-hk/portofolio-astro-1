@@ -1,36 +1,57 @@
 ---
-const experiences = [
-  {
-    company: "Swissio Agency",
-    role: "Senior Designer",
-    description: "From early concept through final delivery, I guide projects with a balance of strategic insight and hands-on design. My agency experience allows me to work closely with clients and collaborators to deliver impactful, long-lasting solutions.",
-    duration: "July 2024 - Now",
-    location: "Zurich, CH",
-    logoText: "S",
-    logoBg: "#FF2D55",
-    logoColor: "text-white"
-  },
-  {
-    company: "Dethrone Studio",
-    role: "Intermediate Graphic Designer & Coding Intern",
-    description: "As an Intermediate Graphic Designer and Coding Intern, I supported brand and digital projects, combining visual design with basic front-end development to deliver cohesive design solutions.",
-    duration: "August 2022 - June 2024",
-    location: "Milan, IT",
-    logoText: "D",
-    logoBg: "#C29B9B",
-    logoColor: "text-white"
-  },
-  {
-    company: "Moondo Studio",
-    role: "Junior Graphic Designer",
-    description: "First role as a Junior Graphic Designer in a studio environment, assisting with branding, digital assets, and visual design across client projects.",
-    duration: "September 2020 - July 2022",
-    location: "Bern, CH",
-    logoText: "M",
-    logoBg: "#F4D03F",
-    logoColor: "text-black"
-  }
-];
+import { sanityClient } from "sanity:client";
+
+interface ExperienceItem {
+  company: string;
+  role: string;
+  description: string;
+  duration: string;
+  location: string;
+  logoText: string;
+  logoBg: string;
+  logoColor: string;
+}
+
+let fetchedExperiences: any[] = [];
+try {
+  fetchedExperiences = await sanityClient.fetch(`*[_type == "experience"] | order(order asc)`);
+} catch (error) {
+  console.error("Failed to fetch experiences from Sanity, using fallback data", error);
+}
+
+const experiences: ExperienceItem[] = fetchedExperiences && fetchedExperiences.length > 0
+  ? fetchedExperiences.map((e: any) => ({
+      company: e.company,
+      role: e.role,
+      description: e.description || "",
+      duration: e.duration || "",
+      location: e.location || "",
+      logoText: e.logoText || e.company.charAt(0),
+      logoBg: e.logoBg || "#4f46e5",
+      logoColor: e.logoColor || "text-white"
+    }))
+  : [
+      {
+        company: "Acme Corporation",
+        role: "Lead Product Designer",
+        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin sit amet varius sem. Vestibulum convallis augue vitae tristique sodales.",
+        duration: "Jan 2025 - Present",
+        location: "Remote",
+        logoText: "A",
+        logoBg: "#4f46e5",
+        logoColor: "text-white"
+      },
+      {
+        company: "Globex Corporation",
+        role: "Senior UX Designer",
+        description: "Aenean tristique, erat eget tristique sollicitudin, leo ante porta diam, nec congue turpis ligula nec leo.",
+        duration: "Mar 2022 - Dec 2024",
+        location: "New York, USA",
+        logoText: "G",
+        logoBg: "#06b6d4",
+        logoColor: "text-white"
+      }
+    ];
 ---
 
 <div id="experience" class="bg-theme-card rounded-4xl p-6 border border-theme-border scroll-mt-6 lg:scroll-mt-12 transition-colors duration-300">

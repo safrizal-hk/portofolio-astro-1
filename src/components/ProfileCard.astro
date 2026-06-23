@@ -1,24 +1,65 @@
 ---
+import { sanityClient } from "sanity:client";
+import imageUrlBuilder from "@sanity/image-url";
+
+const builder = imageUrlBuilder(sanityClient);
+const urlFor = (source) => builder.image(source).url();
+
+let profile = null;
+try {
+  profile = await sanityClient.fetch(`*[_type == "profile"][0]`);
+} catch (error) {
+  console.error("Failed to fetch profile from Sanity, using fallback data", error);
+}
+
+const name = profile?.name || "John Doe";
+const title = profile?.title || "Senior UX Designer";
+const location = profile?.location || "City, Country";
+const isAvailable = profile?.isAvailable !== undefined ? profile.isAvailable : true;
+
+let avatarUrl = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop";
+if (profile?.avatar) {
+  try {
+    avatarUrl = urlFor(profile.avatar);
+  } catch (err) {
+    console.error("Error formatting avatar image URL", err);
+  }
+}
+
+let cvUrl = "#";
+if (profile?.cvFile?.asset?._ref) {
+  try {
+    const ref = profile.cvFile.asset._ref;
+    const [, id, ext] = ref.split('-');
+    const projectId = sanityClient.config().projectId;
+    const dataset = sanityClient.config().dataset;
+    cvUrl = `https://cdn.sanity.io/files/${projectId}/${dataset}/${id}.${ext}`;
+  } catch (err) {
+    console.error("Error parsing CV file reference", err);
+  }
+}
 ---
 
 <div class="bg-theme-card rounded-4xl p-6 border border-theme-border relative overflow-hidden transition-colors duration-300">
   <div class="flex items-start gap-5 relative z-10">
     <img 
-      src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=200&auto=format&fit=crop" 
-      alt="Jonathan Unti" 
+      src={avatarUrl} 
+      alt={name} 
       class="w-24 h-24 rounded-2xl object-cover grayscale border border-theme-border"
     />
     <div class="flex-1">
       <!-- Status -->
       <div class="flex items-center gap-2 mb-2">
         <span class="relative flex h-2.5 w-2.5">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+          <span class={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isAvailable ? 'bg-green-400' : 'bg-gray-400'}`}></span>
+          <span class={`relative inline-flex rounded-full h-2.5 w-2.5 ${isAvailable ? 'bg-green-500' : 'bg-gray-500'}`}></span>
         </span>
-        <span class="text-xs text-green-500 font-medium">Available for Work</span>
+        <span class={`text-xs font-medium ${isAvailable ? 'text-green-500' : 'text-theme-text-muted'}`}>
+          {isAvailable ? 'Available for Work' : 'Busy'}
+        </span>
       </div>
-      <h1 class="text-2xl font-bold text-theme-title transition-colors">Jonathan Unti</h1>
-      <p class="text-sm text-theme-text-muted transition-colors">Senior Designer at Swissio Agency</p>
+      <h1 class="text-2xl font-bold text-theme-title transition-colors">{name}</h1>
+      <p class="text-sm text-theme-text-muted transition-colors">{title}</p>
     </div>
   </div>
   
@@ -26,7 +67,8 @@
   <div class="flex flex-col gap-3 mt-6 relative z-10">
     <div class="flex gap-3">
       <a 
-        href="#" 
+        href={cvUrl} 
+        download={cvUrl !== '#' ? `${name.replace(/\s+/g, '_')}_CV` : undefined}
         class="flex-1 bg-theme-title/5 hover:bg-theme-title/10 border border-theme-border text-theme-title text-sm font-medium py-3 px-4 rounded-full transition flex items-center justify-center gap-2 cursor-pointer"
       >
         <i class="ph ph-download-simple"></i> Download CV
@@ -40,3 +82,4 @@
     </div>
   </div>
 </div>
+
