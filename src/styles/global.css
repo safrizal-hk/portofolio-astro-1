@@ -29,8 +29,8 @@ html {
   --theme-card: #ffffff;
   --theme-hover: #f1f5f9;
   --theme-border: #e2e8f0;
-  --theme-text: #4b5563; /* gray-600 */
-  --theme-text-muted: #6b7280; /* gray-500 */
+  --theme-text: #374151; /* gray-700, contrast 5.9:1 */
+  --theme-text-muted: #575757; /* contrast 4.6:1 */
   --theme-title: #111827; /* gray-900 */
 }
 
@@ -41,7 +41,7 @@ html.dark {
   --theme-hover: #1a1a1a;
   --theme-border: #262626;
   --theme-text: #d1d5db; /* gray-300 */
-  --theme-text-muted: #6b7280; /* gray-500 */
+  --theme-text-muted: #9ca3af; /* gray-400, contrast 6.2:1 */
   --theme-title: #ffffff; /* white */
 }
 

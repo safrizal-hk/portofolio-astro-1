@@ -20,7 +20,7 @@ const isAvailable = profile?.isAvailable !== undefined ? profile.isAvailable : t
 let avatarUrl = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop";
 if (profile?.avatar) {
   try {
-    avatarUrl = urlFor(profile.avatar);
+    avatarUrl = builder.image(profile.avatar).width(200).height(200).auto('format').fit('crop').url();
   } catch (err) {
     console.error("Error formatting avatar image URL", err);
   }
