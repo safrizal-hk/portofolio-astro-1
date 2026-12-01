@@ -7,6 +7,9 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
+  build: {
+    inlineStylesheets: 'always',
+  },
   vite: {
     plugins: [tailwindcss()],
   },
@@ -16,5 +19,7 @@ export default defineConfig({
     useCdn: true,
     apiVersion: '2023-05-03',
     studioBasePath: '/admin',
+    studioRouterHistory: 'hash',
+    injectTypes: true,
   }), react()],
 });
