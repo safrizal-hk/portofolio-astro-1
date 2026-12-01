@@ -6,6 +6,13 @@ export default defineType({
   type: 'document',
   fields: [
     defineField({
+      name: 'preloaderText',
+      title: 'Preloader Brand Text',
+      description: 'defaults to "SAFRIZAL PORTOFOLIO" if left empty',
+      type: 'string',
+      initialValue: 'SAFRIZAL PORTOFOLIO',
+    }),
+    defineField({
       name: 'name',
       title: 'Full Name',
       type: 'string',

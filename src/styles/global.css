@@ -2,8 +2,10 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @theme {
@@ -77,4 +79,18 @@ body {
 .custom-scrollbar::-webkit-scrollbar-thumb { 
   background: var(--theme-border); 
   border-radius: 4px; 
+}
+
+/* Preloader visibility controlled pre-paint via html.has-preloader */
+#preloader {
+  display: none;
+}
+
+html.has-preloader #preloader {
+  display: flex;
+}
+
+html.has-preloader,
+html.has-preloader body {
+  overflow: hidden;
 }

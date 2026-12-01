@@ -1,5 +1,6 @@
 ---
 import { sanityClient } from "sanity:client";
+import Icon from "./Icon.astro";
 
 interface ToolItem {
   name: string;
@@ -7,6 +8,19 @@ interface ToolItem {
   iconClass: string;
   colorClass: string;
 }
+
+const BUILTIN_ICONS = new Set([
+  'download-simple', 'envelope-simple', 'envelope', 'arrow-right',
+  'calendar-blank', 'map-pin', 'user', 'folder', 'briefcase',
+  'wrench', 'moon', 'sun', 'figma-logo', 'code', 'cube'
+]);
+
+const extractIconKey = (iconClass: string) => {
+  const token = iconClass
+    .split(/\s+/)
+    .find((part) => part.startsWith('ph-') && !['ph-fill', 'ph-bold', 'ph-light', 'ph-thin', 'ph-duotone'].includes(part));
+  return (token ? token.replace(/^ph-/, '') : iconClass).trim();
+};
 
 let fetchedTools: any[] = [];
 try {
@@ -36,21 +50,35 @@ const tools: ToolItem[] = fetchedTools && fetchedTools.length > 0
         colorClass: "text-[#007ACC]"
       }
     ];
+
+const needsPhosphorRegular = tools.some((t) => !BUILTIN_ICONS.has(extractIconKey(t.iconClass)) && !t.iconClass.includes('ph-fill'));
+const needsPhosphorFill = tools.some((t) => !BUILTIN_ICONS.has(extractIconKey(t.iconClass)) && t.iconClass.includes('ph-fill'));
 ---
+
+{needsPhosphorRegular && (
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css" media="print" onload="this.media='all'" />
+)}
+{needsPhosphorFill && (
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css" media="print" onload="this.media='all'" />
+)}
 
 <div id="tools" class="bg-theme-card rounded-4xl p-6 border border-theme-border scroll-mt-6 lg:scroll-mt-12 transition-colors duration-300">
   <h2 class="text-sm font-semibold text-theme-title mb-4 uppercase tracking-wider transition-colors">Tools</h2>
   <div class="grid grid-cols-2 gap-4">
-    {tools.map((tool) => (
+    {tools.map((tool) => {
+      const iconKey = extractIconKey(tool.iconClass);
+      const useBuiltin = BUILTIN_ICONS.has(iconKey);
+      return (
       <div class="bg-theme-bg/50 dark:bg-theme-hover flex items-center gap-3 p-4 rounded-3xl hover:scale-[1.02] transition-all duration-300">
         <div class={`w-10 h-10 flex items-center justify-center text-2xl ${tool.colorClass} shrink-0`}>
-          <i class={tool.iconClass}></i>
+          {useBuiltin ? <Icon name={iconKey} class="w-6 h-6" /> : <i class={tool.iconClass} aria-hidden="true"></i>}
         </div>
         <div>
           <h3 class="text-theme-title font-semibold text-sm transition-colors">{tool.name}</h3>
           <p class="text-[10px] text-theme-text-muted transition-colors">{tool.role}</p>
         </div>
       </div>
-    ))}
+      );
+    })}
   </div>
 </div>

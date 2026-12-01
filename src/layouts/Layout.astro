@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
-import '@phosphor-icons/web/regular';
-import '@phosphor-icons/web/fill';
+import 'lenis/dist/lenis.css';
+import Preloader from '../components/Preloader.astro';
 
 interface Props {
 	title?: string;
@@ -9,8 +9,8 @@ interface Props {
 }
 
 const { 
-	title = "Portofolio Jonathan Unti", 
-	description = "Senior Designer with a strong background in brand and digital design, currently based in Zurich." 
+	title = "Portofolio", 
+	description = "Personal portfolio showcasing projects, work experience, education, certifications, and contact links." 
 } = Astro.props;
 ---
 
@@ -19,17 +19,32 @@ const {
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f4f6" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
 		
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
 		
-		<!-- Plus Jakarta Sans Font -->
+		<!-- Preconnect critical external origins -->
+		<link rel="preconnect" href="https://cdn.sanity.io" crossorigin>
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+		<!-- Non-blocking Plus Jakarta Sans Font (only needed weights) -->
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+			media="print"
+			onload="this.media='all'"
+		/>
+		<noscript>
+			<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+		</noscript>
 		
 		<!-- Theme Initialization Script to avoid FOUC -->
 		<script is:inline>
@@ -47,9 +62,33 @@ const {
 				document.documentElement.classList.remove('dark');
 			}
 		</script>
+
+		<!-- Preloader gate to prevent FOUC on first visit and flash on repeat visits -->
+		<script is:inline>
+			try {
+				const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				if (!reducedMotion && sessionStorage.getItem('preloader_seen') !== '1') {
+					document.documentElement.classList.add('has-preloader');
+				}
+			} catch {}
+		</script>
 	</head>
 	<body class="font-sans min-h-screen">
+		<Preloader/>
 		<slot />
+		<script>
+			import Lenis from 'lenis';
+
+			if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				new Lenis({
+					autoRaf: true,
+					lerp: 0.1,
+					smoothWheel: true,
+					syncTouch: false,
+					anchors: true,
+				});
+			}
+		</script>
 	</body>
 </html>
 

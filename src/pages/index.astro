@@ -1,4 +1,5 @@
 ---
+import { sanityClient } from 'sanity:client';
 import Layout from '../layouts/Layout.astro';
 import ProfileCard from '../components/ProfileCard.astro';
 import OverviewCard from '../components/OverviewCard.astro';
@@ -9,9 +10,28 @@ import CertificationsCard from '../components/CertificationsCard.astro';
 import ToolsCard from '../components/ToolsCard.astro';
 import ContactCard from '../components/ContactCard.astro';
 import FloatingNav from '../components/FloatingNav.astro';
+
+let seoTitle = 'Portofolio';
+let seoDescription = 'Personal portfolio showcasing projects, work experience, education, certifications, and contact links.';
+try {
+	const meta = await sanityClient.fetch(`{
+		"profile": *[_type == "profile"][0]{ name, title },
+		"overview": *[_type == "overview"][0]{ "firstParagraph": paragraphs[0] }
+	}`);
+	if (meta?.profile?.name) {
+		seoTitle = `Portofolio ${meta.profile.name}`;
+	}
+	if (meta?.overview?.firstParagraph) {
+		seoDescription = String(meta.overview.firstParagraph).slice(0, 155);
+	} else if (meta?.profile?.title) {
+		seoDescription = `${meta.profile.name || 'Portfolio'} — ${meta.profile.title}`;
+	}
+} catch {
+	// Fall back to default SEO metadata
+}
 ---
 
-<Layout title="Portofolio Jonathan Unti">
+<Layout title={seoTitle} description={seoDescription}>
 	<main class="max-w-lg md:max-w-3xl w-full mx-auto p-4 pb-28 flex flex-col gap-4">
 		<!-- Stacked single-column layout (identical on mobile & desktop) -->
 		<ProfileCard />

@@ -1,9 +1,9 @@
 ---
 import { sanityClient } from "sanity:client";
-import imageUrlBuilder from "@sanity/image-url";
+import { createImageUrlBuilder } from "@sanity/image-url";
+import Icon from "./Icon.astro";
 
-const builder = imageUrlBuilder(sanityClient);
-const urlFor = (source) => builder.image(source).url();
+const builder = createImageUrlBuilder(sanityClient);
 
 let profile = null;
 try {
@@ -14,13 +14,12 @@ try {
 
 const name = profile?.name || "John Doe";
 const title = profile?.title || "Senior UX Designer";
-const location = profile?.location || "City, Country";
 const isAvailable = profile?.isAvailable !== undefined ? profile.isAvailable : true;
 
 let avatarUrl = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop";
 if (profile?.avatar) {
   try {
-    avatarUrl = builder.image(profile.avatar).width(200).height(200).auto('format').fit('crop').url();
+    avatarUrl = builder.image(profile.avatar).width(200).height(200).auto('format').fit('crop').quality(80).url();
   } catch (err) {
     console.error("Error formatting avatar image URL", err);
   }
@@ -45,16 +44,20 @@ if (profile?.cvFile?.asset?._ref) {
     <img 
       src={avatarUrl} 
       alt={name} 
-      class="w-24 h-24 rounded-2xl object-cover grayscale border border-theme-border"
+      width="96"
+      height="96"
+      decoding="async"
+      fetchpriority="high"
+      class="w-24 h-24 rounded-2xl object-cover border border-theme-border"
     />
     <div class="flex-1">
       <!-- Status -->
       <div class="flex items-center gap-2 mb-2">
         <span class="relative flex h-2.5 w-2.5">
-          <span class={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isAvailable ? 'bg-green-400' : 'bg-gray-400'}`}></span>
-          <span class={`relative inline-flex rounded-full h-2.5 w-2.5 ${isAvailable ? 'bg-green-500' : 'bg-gray-500'}`}></span>
+          <span class={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isAvailable ? 'bg-emerald-500 dark:bg-green-400' : 'bg-gray-400'}`}></span>
+          <span class={`relative inline-flex rounded-full h-2.5 w-2.5 ${isAvailable ? 'bg-emerald-600 dark:bg-green-500' : 'bg-gray-500'}`}></span>
         </span>
-        <span class={`text-xs font-medium ${isAvailable ? 'text-green-500' : 'text-theme-text-muted'}`}>
+        <span class={`text-xs font-medium ${isAvailable ? 'text-emerald-700 dark:text-green-400' : 'text-theme-text-muted'}`}>
           {isAvailable ? 'Available for Work' : 'Busy'}
         </span>
       </div>
@@ -71,13 +74,13 @@ if (profile?.cvFile?.asset?._ref) {
         download={cvUrl !== '#' ? `${name.replace(/\s+/g, '_')}_CV` : undefined}
         class="flex-1 bg-theme-title/5 hover:bg-theme-title/10 border border-theme-border text-theme-title text-sm font-medium py-3 px-4 rounded-full transition flex items-center justify-center gap-2 cursor-pointer"
       >
-        <i class="ph ph-download-simple"></i> Download CV
+        <Icon name="download-simple" class="w-4 h-4" /> Download CV
       </a>
       <a 
         href="#contact" 
         class="flex-1 bg-theme-title text-theme-bg hover:opacity-90 text-sm font-medium py-3 px-4 rounded-full transition flex items-center justify-center gap-2 cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.1)] dark:shadow-[0_4px_20px_rgba(255,255,255,0.08)]"
       >
-        <i class="ph ph-envelope-simple"></i> Get in Touch
+        <Icon name="envelope-simple" class="w-4 h-4" /> Get in Touch
       </a>
     </div>
   </div>
