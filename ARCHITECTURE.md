@@ -116,7 +116,7 @@ All 8 card components follow this exact pattern:
 
 ### Image Handling
 
-- Uses `@sanity/image-url` to build CDN URLs: `imageUrlBuilder(sanityClient).image(ref).width(800).auto('format').url()`
+- Uses `@sanity/image-url` (`createImageUrlBuilder`) combined with `astro:assets` (`getImage`) and `image.domains: ['cdn.sanity.io']` to download and bundle optimized same-origin WebP images (`/_astro/*.webp`) at build time (avoiding third-party `cdn.sanity.io` cookies and extra DNS/TLS handshakes)
 - CV file URLs are constructed manually from the Sanity asset reference
 
 ### Theme State

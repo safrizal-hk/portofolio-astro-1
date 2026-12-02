@@ -1,4 +1,5 @@
 ---
+import { getImage } from "astro:assets";
 import { sanityClient } from "sanity:client";
 import { createImageUrlBuilder } from "@sanity/image-url";
 import Icon from "./Icon.astro";
@@ -29,22 +30,45 @@ try {
 }
 
 const projects: ProjectItem[] = fetchedProjects && fetchedProjects.length > 0
-  ? fetchedProjects.map((p: any) => {
-      const aspectRatio = p.dimensions?.aspectRatio || 16 / 9;
-      const width = 800;
-      const height = Math.round(width / aspectRatio);
-      const img400 = p.image ? builder.image(p.image).width(400).auto('format').quality(80).url() : "";
-      const img800 = p.image ? builder.image(p.image).width(800).auto('format').quality(80).url() : "";
-      return {
-        title: p.title,
-        category: p.category || "General",
-        image: img800 || "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=400&auto=format&fit=crop",
-        srcset: p.image ? `${img400} 400w, ${img800} 800w` : undefined,
-        width,
-        height,
-        link: p.link || "#"
-      };
-    })
+  ? await Promise.all(
+      fetchedProjects.map(async (p: any) => {
+        const aspectRatio = p.dimensions?.aspectRatio || 16 / 9;
+        const width = 800;
+        const height = Math.round(width / aspectRatio);
+        const rawImg400 = p.image ? builder.image(p.image).width(400).auto('format').quality(80).url() : "";
+        const rawImg800 = p.image ? builder.image(p.image).width(800).auto('format').quality(90).url() : "";
+
+        let image = rawImg800 || "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=400&auto=format&fit=crop";
+        let srcset: string | undefined = p.image ? `${rawImg400} 400w, ${rawImg800} 800w` : undefined;
+
+        if (rawImg800) {
+          try {
+            const optimized = await getImage({
+              src: rawImg800,
+              width: 800,
+              height,
+              widths: [400, 800],
+              format: 'webp',
+              quality: 80,
+            });
+            image = optimized.src;
+            srcset = optimized.srcSet.attribute || undefined;
+          } catch {
+            // Keep raw Sanity CDN URLs if build-time image download fails
+          }
+        }
+
+        return {
+          title: p.title,
+          category: p.category || "General",
+          image,
+          srcset,
+          width,
+          height,
+          link: p.link || "#"
+        };
+      })
+    )
   : [
       {
         title: "Project Alpha",

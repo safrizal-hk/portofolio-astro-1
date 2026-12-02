@@ -10,6 +10,9 @@ export default defineConfig({
   build: {
     inlineStylesheets: 'always',
   },
+  image: {
+    domains: ['cdn.sanity.io'],
+  },
   vite: {
     plugins: [tailwindcss()],
   },

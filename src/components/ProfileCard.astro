@@ -1,4 +1,5 @@
 ---
+import { getImage } from "astro:assets";
 import { sanityClient } from "sanity:client";
 import { createImageUrlBuilder } from "@sanity/image-url";
 import Icon from "./Icon.astro";
@@ -19,7 +20,19 @@ const isAvailable = profile?.isAvailable !== undefined ? profile.isAvailable : t
 let avatarUrl = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop";
 if (profile?.avatar) {
   try {
-    avatarUrl = builder.image(profile.avatar).width(200).height(200).auto('format').fit('crop').quality(80).url();
+    const rawAvatarUrl = builder.image(profile.avatar).width(200).height(200).auto('format').fit('crop').quality(85).url();
+    try {
+      const optimizedAvatar = await getImage({
+        src: rawAvatarUrl,
+        width: 192,
+        height: 192,
+        format: 'webp',
+        quality: 80,
+      });
+      avatarUrl = optimizedAvatar.src;
+    } catch {
+      avatarUrl = rawAvatarUrl;
+    }
   } catch (err) {
     console.error("Error formatting avatar image URL", err);
   }
