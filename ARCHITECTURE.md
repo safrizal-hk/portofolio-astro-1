@@ -79,7 +79,7 @@ Layout.astro
 └── index.astro
     ├── ProfileCard.astro        # Avatar, name, title, status, CV download
     ├── OverviewCard.astro       # Bio paragraphs
-    ├── ProjectsCard.astro       # 2-column project grid
+    ├── ProjectsCard.astro       # Stacked single-column project list
     ├── ExperienceCard.astro     # Work timeline with company logos
     ├── EducationCard.astro      # Education history
     ├── CertificationsCard.astro # Certification links
@@ -132,7 +132,7 @@ All 8 card components follow this exact pattern:
 | `profile`       | Singleton   | name, avatar (image), title, location, isAvailable, cvFile, preloaderText |
 | `overview`      | Singleton   | paragraphs[] (text)                                          |
 | `project`       | Document    | title, category, image, link, order                          |
-| `experience`    | Document    | company, role, description, duration, location, logoText, logoBg, logoColor, order |
+| `experience`    | Document    | company, role, description, duration, location, logoImage (image), logoText, logoBg, logoColor, order |
 | `education`     | Document    | institution, degree, description, duration, location, order  |
 | `certification` | Document    | title, date, link                                            |
 | `tool`          | Document    | name, role, iconClass, colorClass, order                     |
@@ -154,7 +154,7 @@ All 8 card components follow this exact pattern:
 |------------|-----------------|-------------------------------------|
 | Mobile     | `max-w-lg`      | Single column                       |
 | `md:`      | `max-w-3xl`     | Wider container                     |
-| `sm:`      | —               | Projects grid: 2 columns            |
+| `sm:`      | —               | Projects card image: `aspect-21/9`  |
 
 ### Card Design
 
