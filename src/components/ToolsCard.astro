@@ -64,18 +64,18 @@ const needsPhosphorFill = tools.some((t) => !BUILTIN_ICONS.has(extractIconKey(t.
 
 <div id="tools" class="bg-theme-card rounded-4xl p-6 border border-theme-border scroll-mt-6 lg:scroll-mt-12 transition-colors duration-300">
   <h2 class="text-sm font-semibold text-theme-title mb-4 uppercase tracking-wider transition-colors">Tools</h2>
-  <div class="grid grid-cols-2 gap-4">
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
     {tools.map((tool) => {
       const iconKey = extractIconKey(tool.iconClass);
       const useBuiltin = BUILTIN_ICONS.has(iconKey);
       return (
-      <div class="bg-theme-bg/50 dark:bg-theme-hover flex items-center gap-3 p-4 rounded-3xl hover:scale-[1.02] transition-all duration-300">
+      <div class="bg-theme-bg/50 dark:bg-theme-hover flex items-center gap-3 p-4 rounded-3xl hover:scale-[1.02] transition-all duration-300 min-w-0">
         <div class={`w-10 h-10 flex items-center justify-center text-2xl ${tool.colorClass} shrink-0`}>
           {useBuiltin ? <Icon name={iconKey} class="w-6 h-6" /> : <i class={tool.iconClass} aria-hidden="true"></i>}
         </div>
-        <div>
-          <h3 class="text-theme-title font-semibold text-sm transition-colors">{tool.name}</h3>
-          <p class="text-[10px] text-theme-text-muted transition-colors">{tool.role}</p>
+        <div class="min-w-0">
+          <h3 class="text-theme-title font-semibold text-sm leading-snug transition-colors truncate">{tool.name}</h3>
+          <p class="text-xs text-theme-text-muted leading-normal transition-colors truncate">{tool.role}</p>
         </div>
       </div>
       );

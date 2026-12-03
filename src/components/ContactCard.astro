@@ -52,9 +52,9 @@ const contacts: ContactItem[] = fetchedContacts && fetchedContacts.length > 0
         rel={isExternal ? "noopener noreferrer" : undefined}
         class="group flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 p-4 bg-theme-bg/50 dark:bg-theme-hover hover:bg-theme-hover dark:hover:bg-theme-border/60 transition-all duration-300 rounded-3xl"
       >
-        <span class="text-theme-text-muted text-xs sm:text-sm font-medium transition-colors shrink-0">{contact.label}</span>
+        <span class="text-theme-text-muted text-xs font-medium transition-colors shrink-0">{contact.label}</span>
         <div class="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto min-w-0">
-          <span class="text-theme-title text-sm transition-colors truncate block min-w-0">{contact.value}</span>
+          <span class="text-theme-title text-sm font-semibold transition-colors truncate block min-w-0">{contact.value}</span>
           <div class="w-8 h-8 bg-gray-200 dark:bg-[#262626] rounded-full flex items-center justify-center transition-all duration-300 group-hover:bg-gray-300 dark:group-hover:bg-white shrink-0">
             <Icon name="arrow-right" class="w-3.5 h-3.5 text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-black transition-all duration-300" />
           </div>
