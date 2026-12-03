@@ -1,6 +1,10 @@
 ---
+import { getImage } from "astro:assets";
 import { sanityClient } from "sanity:client";
+import { createImageUrlBuilder } from "@sanity/image-url";
 import Icon from "./Icon.astro";
+
+const builder = createImageUrlBuilder(sanityClient);
 
 interface ExperienceItem {
   company: string;
@@ -8,6 +12,7 @@ interface ExperienceItem {
   description: string;
   duration: string;
   location: string;
+  logoImage?: string;
   logoText: string;
   logoBg: string;
   logoColor: string;
@@ -21,16 +26,49 @@ try {
 }
 
 const experiences: ExperienceItem[] = fetchedExperiences && fetchedExperiences.length > 0
-  ? fetchedExperiences.map((e: any) => ({
-      company: e.company,
-      role: e.role,
-      description: e.description || "",
-      duration: e.duration || "",
-      location: e.location || "",
-      logoText: e.logoText || e.company.charAt(0),
-      logoBg: e.logoBg || "#4f46e5",
-      logoColor: e.logoColor || "text-white"
-    }))
+  ? await Promise.all(
+      fetchedExperiences.map(async (e: any) => {
+        let logoImage: string | undefined;
+        if (e.logoImage) {
+          try {
+            const rawLogoUrl = builder
+              .image(e.logoImage)
+              .width(80)
+              .height(80)
+              .auto('format')
+              .fit('crop')
+              .quality(85)
+              .url();
+            try {
+              const optimized = await getImage({
+                src: rawLogoUrl,
+                width: 80,
+                height: 80,
+                format: 'webp',
+                quality: 80,
+              });
+              logoImage = optimized.src;
+            } catch {
+              logoImage = rawLogoUrl;
+            }
+          } catch (err) {
+            console.error("Error formatting company logo image URL", err);
+          }
+        }
+
+        return {
+          company: e.company,
+          role: e.role,
+          description: e.description || "",
+          duration: e.duration || "",
+          location: e.location || "",
+          logoImage,
+          logoText: e.logoText || e.company.charAt(0),
+          logoBg: e.logoBg || "#4f46e5",
+          logoColor: e.logoColor || "text-white",
+        };
+      })
+    )
   : [
       {
         company: "Acme Corporation",
@@ -60,12 +98,24 @@ const experiences: ExperienceItem[] = fetchedExperiences && fetchedExperiences.l
   <div class="flex flex-col gap-3">
     {experiences.map((exp) => (
       <div class="bg-theme-bg/50 dark:bg-theme-hover hover:bg-theme-hover dark:hover:bg-theme-border/60 transition-all duration-300 rounded-3xl p-5 flex gap-4">
-        <div 
-          style={`background-color: ${exp.logoBg}`} 
-          class={`w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold shrink-0 shadow-sm ${exp.logoColor}`}
-        >
-          {exp.logoText}
-        </div>
+        {exp.logoImage ? (
+          <img
+            src={exp.logoImage}
+            alt={`${exp.company} logo`}
+            width="40"
+            height="40"
+            loading="lazy"
+            decoding="async"
+            class="w-10 h-10 rounded-xl object-cover shrink-0 border border-theme-border shadow-sm"
+          />
+        ) : (
+          <div 
+            style={`background-color: ${exp.logoBg}`} 
+            class={`w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold shrink-0 shadow-sm ${exp.logoColor}`}
+          >
+            {exp.logoText}
+          </div>
+        )}
         <div class="flex-1">
           <p class="text-theme-text-muted text-xs mb-1 transition-colors">{exp.company}</p>
           <h3 class="text-theme-title font-semibold text-base mb-3 transition-colors">{exp.role}</h3>

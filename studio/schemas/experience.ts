@@ -36,10 +36,19 @@ export default defineType({
       description: 'e.g. Zurich, CH',
     }),
     defineField({
+      name: 'logoImage',
+      title: 'Company Logo Image',
+      type: 'image',
+      description: 'Optional. If uploaded, this image replaces the initial letter badge.',
+      options: {
+        hotspot: true,
+      },
+    }),
+    defineField({
       name: 'logoText',
       title: 'Logo Initial Letter',
       type: 'string',
-      description: 'e.g. S, D, M',
+      description: 'Fallback when no logo image is uploaded (e.g. S, D, M)',
       validation: (Rule) => Rule.max(3),
     }),
     defineField({
@@ -67,4 +76,11 @@ export default defineType({
       description: 'Lower numbers display first',
     }),
   ],
+  preview: {
+    select: {
+      title: 'role',
+      subtitle: 'company',
+      media: 'logoImage',
+    },
+  },
 });
